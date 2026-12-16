@@ -1,23 +1,354 @@
-let lang=localStorage.getItem('clan-lang')||'zh',slide=0;
-const t=(zh,en)=>lang==='zh'?zh:en;
-const pages=['home','team','news','research','publications','participants','join'];
-const labels=()=>[t('首页','Home'),t('团队','Team'),t('新闻','News'),t('研究','Research'),t('论文','Publications'),t('参与研究','For Participants'),t('加入我们','Join Us')];
-const notice=()=>`<div class="notice">${t('CLAN 网站初稿：以下研究、成员和动态均为展示版示例，待替换为实验室真实资料。','CLAN website draft: research, people and updates below are illustrative placeholders awaiting lab materials.')}</div>`;
-const link=(p,zh,en)=>`<a class="text-link" href="#${p}">${t(zh,en)} ↗</a>`;
-const head=(k,title,desc)=>`<div class="page-head"><div class="eyebrow">CLAN LAB / ${k}</div><h1>${title}</h1><p>${desc}</p></div>`;
-const topics=()=>[[t('语言与认知','Language & cognition'),t('探索语言理解、表达与认知加工之间的联系。具体研究内容待补充。','Exploring connections between language and cognition. Research details to be added.')],[t('大脑与行为','Brain & behavior'),t('结合行为实验与神经科学方法，理解心智的运作。研究方法待确认。','Connecting behavioral and neuroscience approaches. Methods to be confirmed.')],[t('学习与发展','Learning & development'),t('关注经验、学习与个体差异如何塑造认知。项目资料待补充。','Investigating experience, learning and individual differences. Project details to be added.')]];
-const cards=()=>topics().map((x,i)=>`<article class="research-card"><span class="number">0${i+1} / RESEARCH</span><h3>${x[0]}</h3><p>${x[1]}</p><a href="#research" aria-label="${x[0]}">↗</a></article>`).join('');
-const news=()=>[[t('开启新的研究对话','Opening new research conversations'),t('这里将发布实验室讲座、学术交流与合作动态。','Seminars, academic exchanges and collaborations will appear here.')],[t('记录每一个共同探索的时刻','Moments of discovery, together'),t('这里将展示团队活动、会议报告与实验室生活。','Team activities, conference presentations and lab life will appear here.')],[t('最新研究成果与进展','Research updates & discoveries'),t('这里将介绍新发表的论文与项目进展。','New publications and project progress will be shared here.')]];
-const rows=()=>news().map((x,i)=>`<a class="news-row" href="#news-${i}"><time>${t('日期待更新','DATE TBC')}</time><div><h3>${x[0]}</h3><p>${x[1]}</p></div><span>↗</span></a>`).join('');
-const slides=()=>[[t('从好奇出发，<br>让发现发生。','Driven by curiosity.<br>Connected by discovery.'),t('欢迎来到 CLAN 实验室。我们在这里提出问题、分享想法，共同探索新的知识。','Welcome to CLAN Lab. A space to ask questions, exchange ideas and explore new knowledge.')],[t('在交流之中，<br>拓展研究的边界。','New perspectives.<br>Shared possibilities.'),t('连接不同的视角，让每一次交流成为探索的起点。','Bringing perspectives together to create new paths of inquiry.')],[t('与我们一起，<br>探索更多可能。','Explore questions.<br>Discover together.'),t('认识我们的团队、研究与学术生活。','Meet our people and explore our research and academic life.')]];
-function home(){const s=slides()[slide];return `<section class="hero"><div class="eyebrow">WELCOME TO CLAN LAB</div><h1>${s[0]}</h1><p>${s[1]}</p><a class="btn" href="#research">${t('探索我们的研究','Explore our research')} ↗</a><div class="hero-bottom"><span>CLAN · RESEARCH & DISCOVERY</span><div class="arrows"><span>0${slide+1} / 03</span><button id="prev" aria-label="${t('上一张','Previous slide')}">←</button><button id="next" aria-label="${t('下一张','Next slide')}">→</button></div></div></section><section class="intro"><div><div class="eyebrow">ABOUT THE LAB</div><h2>${t('相聚于 CLAN，<br>一起理解更广阔的世界。','A shared space.<br>A wider world of questions.')}</h2></div><div><p>${t('CLAN 是一个属于研究者与探索者的空间。我们相信，有意义的发现始于一个好问题，也来自不同想法之间的相遇。','CLAN is a space for researchers and curious minds. Meaningful discovery begins with good questions and the exchange of different ideas.')}</p><p>${t('这里将介绍实验室的研究使命、所属机构与研究方法。待补充真实资料后，这一部分将成为访客了解 CLAN 的起点。','This section will introduce the lab’s mission, institutional affiliation and research methods once the relevant materials are supplied.')}</p>${link('team','认识我们的团队','Meet our team')}</div></section><section class="section tinted"><div class="section-head"><div><div class="eyebrow">OUR RESEARCH</div><h2>${t('追问，连接，发现。','Questions that connect us.')}</h2></div>${link('research','全部研究','All research')}</div><div class="grid">${cards()}</div></section><section class="section"><div class="section-head"><div><div class="eyebrow">LIFE AT CLAN</div><h2>${t('实验室动态','Latest from the lab')}</h2></div>${link('news','查看全部','All updates')}</div>${rows()}</section><section class="cta"><div><div class="eyebrow" style="color:#b6c7ad">LET’S EXPLORE TOGETHER</div><h2>${t('让下一个问题，把我们连接起来。','Let the next question bring us together.')}</h2></div><a class="btn" href="#join">${t('加入 CLAN','Join CLAN')} ↗</a></section>`}
-function team(){const person=(name,role)=>`<article class="person"><div class="portrait" aria-label="${t('成员照片待补充','Photo placeholder')}">C</div><h3>${name}</h3><p>${role}</p></article>`;return head('PEOPLE',t('我们的团队','Our people'),t('不同的想法，共同的好奇心。','Different perspectives. A shared curiosity.'))+`<section class="page-content">${notice()}<h2 class="group-title">${t('实验室负责人','Principal Investigator')}</h2><div class="grid">${person(t('负责人姓名待填写','PI name to be added'),t('实验室负责人 · 简介待补充','Principal Investigator · Biography forthcoming'))}</div><h2 class="group-title">${t('研究团队','Research team')}</h2><div class="grid">${person(t('团队成员 01','Team member 01'),t('研究方向与身份待填写','Role and research interests forthcoming'))}${person(t('团队成员 02','Team member 02'),t('研究方向与身份待填写','Role and research interests forthcoming'))}${person(t('团队成员 03','Team member 03'),t('研究方向与身份待填写','Role and research interests forthcoming'))}</div><h2 class="group-title">${t('往届成员','Alumni')}</h2><p>${t('往届成员资料待补充。','Alumni information to be added.')}</p></section>`}
-const pubs=[['2026','语言与认知研究：论文条目示例','Language and cognition: example publication entry','语言与认知 / Language & cognition'],['2025','大脑与行为研究：论文条目示例','Brain and behavior: example publication entry','大脑与行为 / Brain & behavior'],['2025','学习与发展研究：论文条目示例','Learning and development: example publication entry','学习与发展 / Learning & development']];
-function publications(){return head('PUBLICATIONS',t('学术成果','Publications'),t('在这里阅读 CLAN 的研究成果。','Explore research from CLAN.'))+`<section class="page-content">${notice()}<div class="filters"><input id="search" aria-label="${t('搜索论文','Search publications')}" placeholder="${t('搜索标题或研究方向…','Search by title or topic…')}"><select id="year" aria-label="${t('年份','Year')}"><option value="all">${t('全部年份','All years')}</option><option>2026</option><option>2025</option></select></div><div id="pub-list"></div></section>`}
-function renderPubs(){const query=document.querySelector('#search').value.toLowerCase(),year=document.querySelector('#year').value;document.querySelector('#pub-list').innerHTML=pubs.filter(p=>(year==='all'||p[0]===year)&&p.join(' ').toLowerCase().includes(query)).map(p=>`<article class="publication"><span class="number">${p[0]}</span><div><span class="tag">${t('示例条目','EXAMPLE ENTRY')}</span><h3>${t(p[1],p[2])}</h3><p>${p[3]}</p><p>${t('作者、期刊、卷期与 DOI 待提供。','Authors, journal, volume and DOI to be supplied.')}</p></div></article>`).join('')||`<p class="empty">${t('没有找到匹配的论文。','No matching publications.')}</p>`}
-function research(){return head('RESEARCH',t('我们的研究','Our research'),t('从问题出发，寻找新的理解。以下方向为版式示例。','Starting with questions, working toward understanding. Topics below illustrate the layout.'))+`<section class="page-content">${notice()}<div class="grid">${cards()}</div><div class="article"><h2>${t('研究方法','Our approach')}</h2><p>${t('这里将说明实验室采用的研究方法、实验技术与研究设施，并展示项目图片或研究框架。','This section will describe the lab’s methods, techniques and facilities, alongside project images or research frameworks.')}</p><h2>${t('资助与合作','Funding & collaboration')}</h2><p>${t('资助项目、合作机构及标识待提供。','Funding sources, partner institutions and logos to be supplied.')}</p></div></section>`}
-function participants(){return head('PARTICIPATE',t('参与我们的研究','Take part in research'),t('你的参与，为新的发现带来可能。','Your participation can help create new knowledge.'))+`<section class="page-content">${notice()}<div class="article"><h2>${t('研究参与信息','Participant information')}</h2><p>${t('目前尚未发布真实招募项目。项目开放后，这里将列出研究内容、参与条件、所需时间及补偿信息。','No live recruitment study has been posted. Future listings will include study details, eligibility, time commitments and compensation.')}</p><details><summary>${t('参与前需要了解什么？','What should I know before participating?')}</summary><p>${t('请阅读对应研究的参与者说明。具体流程、知情同意与数据使用方式，将由研究团队提供。','Please review the information sheet for the relevant study. The research team will provide the procedure, consent and data-use details.')}</p></details><details><summary>${t('如何报名或咨询？','How do I register or ask a question?')}</summary><p>${t('实验室提供真实招募渠道后，将在这里显示报名链接与联系人。','Registration links and contacts will appear here when supplied by the lab.')}</p></details></div></section>`}
-function join(){return head('JOIN CLAN',t('一起探索新的可能','Explore with us'),t('欢迎对研究充满好奇的你。','For those who are curious about research.'))+`<section class="page-content">${notice()}<div class="article"><h2>${t('研究生与研究助理','Graduate students & research assistants')}</h2><p>${t('此处将展示真实开放职位、申请要求、所需材料及截止日期。目前为招聘版式预览，尚无已确认的开放职位。','Confirmed opportunities, requirements, application materials and deadlines will be listed here. This is a layout preview; no openings have been confirmed.')}</p><h2>${t('学术合作','Academic collaboration')}</h2><p>${t('欢迎通过实验室官方邮箱联系。邮箱与所属机构地址待补充。','Please contact the lab through its official email. Email and institutional address are to be added.')}</p><div class="notice">${t('联系方式待提供，当前未启用申请提交。','Contact details pending. Application submission is not enabled.')}</div></div></section>`}
-function newsPage(detail){const n=news();if(detail!==undefined&&n[detail])return head('NEWS',n[detail][0],t('示例动态 · 日期待更新','Example update · Date TBC'))+`<section class="page-content"><div class="article">${notice()}<p>${n[detail][1]}</p><p>${t('正式内容可以包含新闻正文、活动照片、图片轮播与相关链接。请提供真实资料后替换。','The final article can include text, event photographs, a gallery and related links. Replace this example with actual lab materials.')}</p>${link('news','返回动态列表','Back to news')}</div></section>`;return head('NEWS',t('实验室动态','Lab news'),t('记录研究，也记录共同成长的时刻。','Research, conversations and moments of growth.'))+`<section class="page-content">${notice()}${rows()}</section>`}
-function render(){let route=location.hash.slice(1)||'home';if(!pages.includes(route)&&!/^news-[0-2]$/.test(route))route='home';document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.querySelector('#nav').innerHTML=pages.map((p,i)=>`<a href="#${p}" class="${route.split('-')[0]===p?'active':''}" ${route.split('-')[0]===p?'aria-current="page"':''}>${labels()[i]}</a>`).join('');document.querySelector('#nav').classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');document.querySelector('#language').textContent=lang==='zh'?'EN':'中文';document.querySelector('.brand-name').innerHTML=`${t('CLAN 实验室','CLAN Research Lab')}<small>RESEARCH · DISCOVERY · CONNECTION</small>`;document.querySelector('footer').innerHTML=`<div class="footer-grid"><div><strong class="footer-logo">CLAN Lab<span>${t('探索 · 交流 · 发现','RESEARCH · DISCOVERY · CONNECTION')}</span></strong><p>${t('从好奇出发，让发现发生。','Driven by curiosity. Connected by discovery.')}</p></div><div><h3>${t('探索实验室','Explore CLAN')}</h3><a href="#team">${labels()[1]}</a><a href="#research">${labels()[3]}</a><a href="#publications">${labels()[4]}</a></div><div><h3>${t('与我们联系','Connect with us')}</h3><p>${t('实验室邮箱与地址待填写','Lab email and address to be added')}</p><a href="#join">${labels()[6]} ↗</a><a href="#participants">${labels()[5]} ↗</a></div></div><div class="copyright">© 2026 CLAN Lab <span>${t('网站设计初稿 · 示例资料待替换','Website draft · Illustrative content awaiting replacement')}</span></div>`;const renderers={home,team,research,publications,participants,join,news:newsPage};document.querySelector('#main').innerHTML=route.startsWith('news-')?newsPage(Number(route.split('-')[1])):renderers[route]();document.title=`CLAN Lab · ${labels()[pages.indexOf(route)]||t('动态详情','News')}`;if(route==='home'){document.querySelector('#prev').onclick=()=>{slide=(slide+2)%3;render()};document.querySelector('#next').onclick=()=>{slide=(slide+1)%3;render()}}if(route==='publications'){renderPubs();document.querySelector('#search').oninput=renderPubs;document.querySelector('#year').onchange=renderPubs}}
-document.querySelector('#menu').onclick=()=>{const open=document.querySelector('#nav').classList.toggle('open');document.querySelector('#menu').setAttribute('aria-expanded',String(open))};document.querySelector('#language').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('clan-lang',lang);render()};window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});render();
+// 当前语言和首页轮播位置
+let lang = localStorage.getItem('clan-lang') || 'zh',
+  slide = 0,
+  pubPage = 1;
+// 根据当前语言选择中文或英文
+const t = (zh, en) => (lang === 'zh' ? zh : en);
+// 网站栏目与导航名称
+const pages = [
+  'home',
+  'team',
+  'news',
+  'research',
+  'publications',
+  'join',
+];
+const labels = () => [
+  t('首页', 'Home'),
+  t('团队', 'Team'),
+  t('新闻', 'News'),
+  t('研究', 'Research'),
+  t('论文', 'Publications'),
+  t('加入我们', 'Join Us'),
+];
+// 各页面共用的提示、链接和标题
+const notice = () =>
+  `<div class="notice">${t('CLAN：认知，语言，神经科学实验室', 'CLAN:Cogition,Language,Neuroscience Lab ')}</div>`;
+const link = (p, zh, en) => `<a class="text-link" href="#${p}">${t(zh, en)} ↗</a>`;
+const head = (k, title, desc = '') =>
+  `<div class="page-head"><div class="eyebrow">CLAN LAB / ${k}</div><h1>${title}</h1>${desc ? `<p>${desc}</p>` : ''}</div>`;
+// 研究方向：在这里修改研究标题和介绍
+const topics = () => [
+  [
+    t('语言与认知', 'Language & cognition'),
+  ],
+  [
+    t('双语与睡眠', 'Bilingual & Sleep Disorders'),
+  ],
+];
+
+const cards = () =>
+  topics()
+    .map(
+      (x, i) =>
+        `<article class="research-card"><span class="number">0${i + 1} / RESEARCH</span><h3><a href="#research">${x[0]}</a></h3><p>${x[1]}</p></article>`,
+    )
+    .join('');
+// 实验室新闻列表
+const news = () => [
+  [
+    t('欢迎 Jason Ellis 教授', 'Welcome Prof Jason Ellis'),
+    '',
+    '11.25',
+    [
+      ['assets/news-jason-ellis-group.jpg', t('Jason Ellis 教授与团队合影', 'Prof. Jason Ellis with the team')],
+      ['assets/news-jason-ellis-lecture.jpg', t('Jason Ellis 教授讲授睡眠科学', 'Prof. Jason Ellis giving a lecture on sleep')],
+    ],
+  ],
+  [
+    t(
+      '第二语言沉浸与健康年轻成人类淋巴相关 MRI 指标的关联：一项横断面多模态研究',
+      'Active L2 Immersion Is Associated with Glymphatic-Related MRI Markers in Healthy Young Adults: A Cross-Sectional Multimodal Study',
+    ),
+    t(
+      'Ruisi Wang 与合作者在《NeuroImage: Reports》发表了一项多模态研究，探讨第二语言沉浸经历与健康成年人类淋巴相关 MRI 指标之间的关系。',
+      'Ruisi Wang and colleagues published a multimodal study in NeuroImage: Reports examining how second-language immersion relates to glymphatic-related MRI markers in healthy adults.',
+    ),
+    '11.16',
+  ],
+];
+const rows = () =>
+  news()
+    .map(
+      (x) => {
+        const [month, day] = x[2].split('.');
+        const monthLabel =
+          lang === 'zh'
+            ? `${Number(month)}月`
+            : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(month) - 1];
+        return `<div class="news-row"><time class="news-date" datetime="2026-${month}-${day}"><span>${monthLabel}</span><strong>${day}</strong></time><div class="news-copy"><h3>${x[0]}</h3>${x[1] ? `<p>${x[1]}</p>` : ''}${x[3] ? `<div class="news-photos">${x[3].map(([src, alt]) => `<img src="${src}" alt="${alt}">`).join('')}</div>` : ''}</div></div>`;
+      },
+    )
+    .join('');
+// 首页轮播文案
+const slides = () => [
+  [
+    t('tbc', 'tbc'),
+    t(
+      '欢迎来到CLAN实验室!',
+      'Welcome to CLAN Lab!',
+    ),
+  ],
+];
+// 首页
+function home() {
+    const s = slides()[slide];
+  
+    // 1. 首页主视觉：轮播标题、介绍和切换按钮
+    const heroSection = `
+      <section class="hero">
+        <div class="eyebrow">
+          WELCOME TO CLAN LAB
+        </div>
+  
+        <h1>${s[0]}</h1>
+        <p>${s[1]}</p>
+  
+        <a class="btn" href="#research">
+          ${t('探索我们的研究', 'Explore our research')} ↗
+        </a>
+  
+        <div class="hero-bottom">
+          <div class="arrows">
+            <span>0${slide + 1} / 03</span>
+  
+            <button
+              id="prev"
+              aria-label="${t('上一张', 'Previous slide')}"
+            >
+              ←
+            </button>
+  
+            <button
+              id="next"
+              aria-label="${t('下一张', 'Next slide')}"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+  
+    // 2. 实验室介绍：左侧标题，右侧正文
+    const introSection = `
+      <section class="intro">
+        <div>
+          <div class="eyebrow">
+            ABOUT THE LAB
+          </div>
+  
+          <h2>
+            ${t(
+              'CLAN 介绍。',
+              'CLAN introduction'
+            )}
+          </h2>
+        </div>
+  
+        <div>
+          <p>
+            ${t(
+              'CLAN 是一个属于研究者与探索者的空间。我们相信，有意义的发现始于一个好问题，也来自不同想法之间的相遇。',
+              'CLAN is a space for researchers and curious minds. Meaningful discovery begins with good questions and the exchange of different ideas.'
+            )}
+          </p>
+  
+          <p>
+            ${t(
+              '这里将介绍实验室的研究使命、所属机构与研究方法。待补充真实资料后，这一部分将成为访客了解 CLAN 的起点。',
+              'This section will introduce the lab’s mission, institutional affiliation and research methods once the relevant materials are supplied.'
+            )}
+          </p>
+  
+          ${link('team', '认识我们的团队', 'Meet our team')}
+        </div>
+      </section>
+    `;
+  
+    // 3. 研究方向：标题和研究卡片
+    const researchSection = `
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">
+              OUR RESEARCH
+            </div>
+  
+          </div>
+  
+          ${link('research', '全部研究', 'All research')}
+        </div>
+  
+        <div class="grid research-grid">
+          ${cards()}
+        </div>
+      </section>
+    `;
+  
+    // 按顺序组成完整首页
+    return `
+      ${heroSection}
+      ${introSection}
+      ${researchSection}
+    `;
+  }
+
+
+
+// 团队页面
+function team() {
+  const person = (name, role, profile = '', bio = '') =>
+    `<article class="person">${profile ? `<a class="portrait profile-link" href="${profile}" target="_blank" rel="noopener noreferrer" aria-label="${t('打开教授个人主页', 'Open professor profile')}"><img src="assets/andriy-myachykov.jpg" alt="${name}"></a>` : `<div class="portrait" aria-label="${t('成员照片待补充', 'Photo placeholder')}">C</div>`}<h3>${name}</h3><p>${role}</p>${bio ? `<p class="person-bio">${bio}</p>` : ''}</article>`;
+  return (
+    head(
+      'PEOPLE',
+      t('研究团队', 'Research Team'),
+    ) +
+    `<section class="page-content"><h2 class="group-title">${t('实验室负责人', 'Principal Investigator')}</h2><div class="grid pi-grid">${person(t('Andriy Myachykov 教授', 'Prof. Andriy Myachykov'), t('教授', 'Professor'), 'https://ccbs.iaibs.um.edu.mo/professor/prof-andriy-myachykov/', 'Professor Andriy Myachykov studies the cognitive neuroscience of language comprehension and production, number processing, and embodied knowledge representations. He is also interested in how bilingual language experience relates to cognitive health and cognitive reserve. He earned a PhD in Psychology from the University of Glasgow and an MSc in Psychology from the University of Oregon. His previous roles include academic and research leadership positions at Northumbria University.')}</div><h2 class="group-title">${t('博士生', 'PhD Students')}</h2><p class="member-note">${t('博士生信息待补充。', 'PhD student profiles will be added here.')}</p><h2 class="group-title">${t('硕士生', "Master's Students")}</h2><p class="member-note">${t('硕士生信息待补充。', 'Master’s student profiles will be added here.')}</p><h2 class="group-title">${t('往届成员', 'Alumni')}</h2><p>${t('往届成员资料待补充。', 'Alumni information to be added.')}</p></section>`
+  );
+}
+// Andriy Myachykov 的代表论文；完整、实时更新的记录见 Google Scholar。
+const pubs = [
+  ['2026', 'Active L2 immersion is associated with glymphatic-related MRI markers in healthy young adults: A cross-sectional multimodal study', 'NeuroImage: Reports', 'https://doi.org/10.1016/j.ynirp.2026.100435'],
+  ['2026', 'Neural-molecular signatures of insomnia: Insights from signed differential mapping and gene expression analysis', 'NeuroImage', 'https://doi.org/10.1016/j.neuroimage.2026.121926'],
+  ['2026', 'Altered neurofluid dynamics markers in middle-aged and older women with insomnia: A multiparametric MR neuroimaging study', 'Journal of Magnetic Resonance Imaging', 'https://doi.org/10.1002/jmri.70417'],
+  ['2026', 'The interplay between bilingualism and sleep quality in modulating executive performance', 'Bilingualism: Language and Cognition', 'https://doi.org/10.1017/S1366728925100345'],
+  ['2026', 'Age and physical activity modulate the spatial mapping of time-related words', 'Journal of Cognition', 'https://doi.org/10.5334/joc.514'],
+  ['2025', 'Aging-related changes in cognitive flexibility: fMRI meta-analysis', 'Behavioral Brain Functions', 'https://doi.org/10.1186/s12993-025-00301-1'],
+  ['2025', 'Cognitive flexibility and cognitive demands: An eye tracking investigation', 'ETRA 2025', 'https://doi.org/10.1145/3715669.3726824'],
+  ['2025', 'Bilingualism, sleep, and cognition: An integrative view and open research questions', 'Brain and Language', 'https://doi.org/10.1016/j.bandl.2024.105507'],
+  ['2024', 'Keeping track of time: Horizontal spatial biases for hours, days and months', 'Memory & Cognition', 'https://doi.org/10.3758/s13421-023-01508-1'],
+  ['2023', 'More is better: English language statistics are biased toward addition', 'Cognitive Science', 'https://doi.org/10.1111/cogs.13254'],
+  ['2014', 'TEST: A tropic, embodied, and situated theory of cognition', 'Topics in Cognitive Science', 'https://doi.org/10.1111/tops.12024'],
+];
+// 论文页面与搜索筛选
+function publications() {
+  return (
+    head(
+      'PUBLICATIONS',
+      t('学术成果', 'Publications'),
+      t('精选论文', 'Select paper'),
+    ) +
+    `<section class="page-content"><div id="pub-list"></div><div id="pub-pagination" class="publication-pagination"></div></section>`
+  );
+}
+function renderPubs() {
+  const perPage = 5;
+  const pageCount = Math.ceil(pubs.length / perPage);
+  pubPage = Math.min(Math.max(pubPage, 1), pageCount);
+  const start = (pubPage - 1) * perPage;
+  document.querySelector('#pub-list').innerHTML = pubs.slice(start, start + perPage).map(
+      (p) =>
+        `<article class="publication"><span class="number">${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`,
+    ).join('');
+  document.querySelector('#pub-pagination').innerHTML =
+    `<button type="button" data-page="${pubPage - 1}" ${pubPage === 1 ? 'disabled' : ''}>${t('上一页', 'Previous')}</button>${Array.from({length: pageCount}, (_, i) => i + 1).map((page) => `<button type="button" class="${page === pubPage ? 'active' : ''}" data-page="${page}" ${page === pubPage ? 'aria-current="page"' : ''}>${page}</button>`).join('')}<button type="button" data-page="${pubPage + 1}" ${pubPage === pageCount ? 'disabled' : ''}>${t('下一页', 'Next')}</button>`;
+  document.querySelectorAll('#pub-pagination [data-page]').forEach((button) => {
+    button.onclick = () => {
+      pubPage = Number(button.dataset.page);
+      renderPubs();
+    };
+  });
+}
+// 研究页面
+function research() {
+  return (
+    head(
+      'RESEARCH',
+      t('我们的研究', 'Our research'),
+      t(
+        '从问题出发，寻找新的理解。以下方向为版式示例。',
+        'Starting with questions, working toward understanding. Topics below illustrate the layout.',
+      ),
+    ) +
+    `<section class="page-content">${notice()}<div class="grid">${cards()}</div><div class="article"><h2>${t('研究方法', 'Our approach')}</h2><p>${t('这里将说明实验室采用的研究方法、实验技术与研究设施，并展示项目图片或研究框架。', 'This section will describe the lab’s methods, techniques and facilities, alongside project images or research frameworks.')}</p><h2>${t('资助与合作', 'Funding & collaboration')}</h2><p>${t('资助项目、合作机构及标识待提供。', 'Funding sources, partner institutions and logos to be supplied.')}</p></div></section>`
+  );
+}
+// 加入我们页面
+function join() {
+  return (
+    head(
+      'JOIN CLAN',
+      t('一起探索新的可能', 'Explore with us'),
+      t('欢迎对研究充满好奇的你。', 'For those who are curious about research.'),
+    ) +
+    `<section class="page-content">${notice()}<div class="article"><h2>${t('研究生与研究助理', 'Graduate students & research assistants')}</h2><p>${t('此处将展示真实开放职位、申请要求、所需材料及截止日期。目前为招聘版式预览，尚无已确认的开放职位。', 'Confirmed opportunities, requirements, application materials and deadlines will be listed here. This is a layout preview; no openings have been confirmed.')}</p><h2>${t('学术合作', 'Academic collaboration')}</h2><p>${t('欢迎通过实验室官方邮箱联系。邮箱与所属机构地址待补充。', 'Please contact the lab through its official email. Email and institutional address are to be added.')}</p><div class="notice">${t('联系方式待提供，当前未启用申请提交。', 'Contact details pending. Application submission is not enabled.')}</div></div></section>`
+  );
+}
+// 新闻列表与新闻详情
+function newsPage(detail) {
+  const n = news();
+  if (detail !== undefined && n[detail])
+    return (
+      head(
+        'NEWS',
+        n[detail][0],
+        t('示例动态 · 日期待更新', 'Example update · Date TBC'),
+      ) +
+      `<section class="page-content"><div class="article">${notice()}<p>${n[detail][1]}</p><p>${t('正式内容可以包含新闻正文、活动照片、图片轮播与相关链接。请提供真实资料后替换。', 'The final article can include text, event photographs, a gallery and related links. Replace this example with actual lab materials.')}</p>${link('news', '返回动态列表', 'Back to news')}</div></section>`
+    );
+  return (
+    head(
+      'NEWS',
+      t('实验室动态', 'Lab news'),
+    ) + `<section class="page-content">${rows()}</section>`
+  );
+}
+// 根据地址和语言更新当前页面
+function render() {
+  let route = location.hash.slice(1) || 'home';
+  if (!pages.includes(route) && !/^news-[0-2]$/.test(route)) route = 'home';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelector('#nav').innerHTML = pages
+    .map(
+      (p, i) =>
+        `<a href="#${p}" class="${route.split('-')[0] === p ? 'active' : ''}" ${route.split('-')[0] === p ? 'aria-current="page"' : ''}>${labels()[i]}</a>`,
+    )
+    .join('');
+  document.querySelector('#nav').classList.remove('open');
+  document.querySelector('#menu').setAttribute('aria-expanded', 'false');
+  document.querySelector('#language').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.querySelector('footer').innerHTML =
+    `<div class="footer-grid"><div><strong class="footer-logo">CLAN Lab<span>${t('探索 · 交流 · 发现', 'RESEARCH · DISCOVERY · CONNECTION')}</span></strong><p>${t('从好奇出发，让发现发生。', 'Driven by curiosity. Connected by discovery.')}</p></div><div><h3>${t('探索实验室', 'Explore CLAN')}</h3><a href="#team">${labels()[1]}</a><a href="#research">${labels()[3]}</a><a href="#publications">${labels()[4]}</a></div><div><h3>${t('与我们联系', 'Connect with us')}</h3><p>${t('实验室邮箱与地址待填写', 'Lab email and address to be added')}</p><a href="#join">${labels()[5]} ↗</a></div></div><div class="copyright">© 2026 CLAN Lab <span>${t('网站设计初稿 · 示例资料待替换', 'Website draft · Illustrative content awaiting replacement')}</span></div>`;
+  const renderers = {
+    home,
+    team,
+    research,
+    publications,
+    join,
+    news: newsPage,
+  };
+  document.querySelector('#main').innerHTML = route.startsWith('news-')
+    ? newsPage(Number(route.split('-')[1]))
+    : renderers[route]();
+  document.title = `CLAN Lab · ${labels()[pages.indexOf(route)] || t('动态详情', 'News')}`;
+  if (route === 'home') {
+    document.querySelector('#prev').onclick = () => {
+      slide = (slide + 2) % 3;
+      render();
+    };
+    document.querySelector('#next').onclick = () => {
+      slide = (slide + 1) % 3;
+      render();
+    };
+  }
+  if (route === 'publications') {
+    renderPubs();
+  }
+}
+// 菜单按钮、语言切换和页面导航事件
+document.querySelector('#menu').onclick = () => {
+  const open = document.querySelector('#nav').classList.toggle('open');
+  document.querySelector('#menu').setAttribute('aria-expanded', String(open));
+};
+document.querySelector('#language').onclick = () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('clan-lang', lang);
+  render();
+};
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo(0, 0);
+});
+render();
