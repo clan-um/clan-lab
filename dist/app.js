@@ -1,5 +1,5 @@
 // 当前语言和首页轮播位置
-let lang = localStorage.getItem('clan-lang') || 'zh',
+let lang = localStorage.getItem('clan-lang') || 'en',
   slide = 0,
   pubPage = 1;
 // 根据当前语言选择中文或英文
