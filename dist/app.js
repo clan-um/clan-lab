@@ -89,6 +89,16 @@ const slides = () => [
       'Welcome to CLAN Lab!',
     ),
   ],
+  [
+    t('CLAN 实验室聚会', 'A CLAN Lab Gathering'),
+    t('在实验室之外分享交流与美好时光。', 'Sharing ideas and good moments beyond the lab.'),
+    'assets/clan-lab-dinner.jpg',
+  ],
+  [
+    t('认识 CLAN 团队', 'Meet the CLAN Team'),
+    t('研究者与学生共同探索认知、语言与神经科学。', 'Researchers and students exploring cognition, language and neuroscience together.'),
+    'assets/clan-lab-team.jpg',
+  ],
 ];
 // 首页
 function home() {
@@ -96,7 +106,7 @@ function home() {
   
     // 1. 首页主视觉：轮播标题、介绍和切换按钮
     const heroSection = `
-      <section class="hero">
+      <section class="hero hero-slide-${slide}">
         <div class="eyebrow">
           WELCOME TO CLAN LAB
         </div>
