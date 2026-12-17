@@ -83,59 +83,53 @@ const rows = () =>
 // 首页轮播文案
 const slides = () => [
   [
-    t('tbc', 'tbc'),
+    t('欢迎来到 CLAN 实验室！', 'Welcome to CLAN Lab!'),
     t(
-      '欢迎来到CLAN实验室!',
-      'Welcome to CLAN Lab!',
+      'Cognitive, Language and Neuroscience',
+      'Cognitive, Language and Neuroscience',
     ),
+    'assets/clan-welcome.jpg',
+    t('CLAN 实验室欢迎插画', 'CLAN Lab welcome illustration'),
   ],
   [
     t('CLAN 实验室聚会', 'A CLAN Lab Gathering'),
     t('在实验室之外分享交流与美好时光。', 'Sharing ideas and good moments beyond the lab.'),
     'assets/clan-lab-dinner.jpg',
+    t('CLAN 团队聚餐合影', 'CLAN team gathering over dinner'),
   ],
   [
     t('认识 CLAN 团队', 'Meet the CLAN Team'),
     t('研究者与学生共同探索认知、语言与神经科学。', 'Researchers and students exploring cognition, language and neuroscience together.'),
     'assets/clan-lab-team.jpg',
+    t('CLAN 团队合影', 'CLAN team group photo'),
   ],
 ];
 // 首页
 function home() {
     const s = slides()[slide];
+    const image = s[2] || 'assets/clan-welcome.jpg';
+    const imageAlt = s[3];
+    const progress = ((slide + 1) / slides().length) * 100;
   
     // 1. 首页主视觉：轮播标题、介绍和切换按钮
     const heroSection = `
       <section class="hero hero-slide-${slide}">
-        <div class="eyebrow">
-          WELCOME TO CLAN LAB
+        <img class="hero-image" src="${image}" alt="${imageAlt}">
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">WELCOME TO CLAN LAB</div>
+          <h1>${s[0]}</h1>
+          <p>${s[1]}</p>
         </div>
-  
-        <h1>${s[0]}</h1>
-        <p>${s[1]}</p>
-  
-        <a class="btn" href="#research">
-          ${t('探索我们的研究', 'Explore our research')} ↗
-        </a>
-  
         <div class="hero-bottom">
           <div class="arrows">
-            <span>0${slide + 1} / 03</span>
-  
-            <button
-              id="prev"
-              aria-label="${t('上一张', 'Previous slide')}"
-            >
-              ←
-            </button>
-  
-            <button
-              id="next"
-              aria-label="${t('下一张', 'Next slide')}"
-            >
-              →
-            </button>
+            <button id="prev" aria-label="${t('上一张', 'Previous slide')}">←</button>
+            <div class="music-progress" role="progressbar" aria-label="${t('轮播进度', 'Carousel progress')}" aria-valuemin="1" aria-valuemax="${slides().length}" aria-valuenow="${slide + 1}">
+              <span style="width:${progress}%"></span>
+            </div>
+            <button id="next" aria-label="${t('下一张', 'Next slide')}">→</button>
           </div>
+          <span class="slide-count">0${slide + 1}<span> / 0${slides().length}</span></span>
         </div>
       </section>
     `;
@@ -159,15 +153,15 @@ function home() {
         <div>
           <p>
             ${t(
-              'CLAN 是一个属于研究者与探索者的空间。我们相信，有意义的发现始于一个好问题，也来自不同想法之间的相遇。',
-              'CLAN is a space for researchers and curious minds. Meaningful discovery begins with good questions and the exchange of different ideas.'
+              'CLAN 是 Cognitive, Language and Neuroscience 的缩写，是澳门大学人工智能与脑科学研究院（IAIBS）下设的一间实验室，关注双语研究。CLAN 于 2026 年夏天在澳门由 Andriy Myachykov 教授与他的学生共同创立。',
+              'CLAN stands for Cognitive, Language and Neuroscience. It is a laboratory within the Institute of Artificial Intelligence and Brain Sciences (IAIBS) at the University of Macau, with a focus on bilingualism. CLAN was founded in Macau in the summer of 2026 by Professor Andriy Myachykov and his students.'
             )}
           </p>
   
           <p>
             ${t(
-              '这里将介绍实验室的研究使命、所属机构与研究方法。待补充真实资料后，这一部分将成为访客了解 CLAN 的起点。',
-              'This section will introduce the lab’s mission, institutional affiliation and research methods once the relevant materials are supplied.'
+              '实验室口号及当前研究项目待负责人补充。',
+              'The lab’s slogan and current research projects will be added by the Principal Investigator.'
             )}
           </p>
   
@@ -176,31 +170,10 @@ function home() {
       </section>
     `;
   
-    // 3. 研究方向：标题和研究卡片
-    const researchSection = `
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">
-              OUR RESEARCH
-            </div>
-  
-          </div>
-  
-          ${link('research', '全部研究', 'All research')}
-        </div>
-  
-        <div class="grid research-grid">
-          ${cards()}
-        </div>
-      </section>
-    `;
-  
     // 按顺序组成完整首页
     return `
       ${heroSection}
       ${introSection}
-      ${researchSection}
     `;
   }
 
