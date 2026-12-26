@@ -594,11 +594,8 @@ function newsPage(index) {
     </div></section>`;
 }
 
-const supabaseConfig = window.CLAN_SUPABASE_CONFIG || {};
-const supabaseReady =
-  Boolean(supabaseConfig.url && supabaseConfig.publishableKey) &&
-  !supabaseConfig.url.includes("YOUR_") &&
-  !supabaseConfig.publishableKey.includes("YOUR_");
+const workerURL = (window.CLAN_WORKER_URL || "").replace(/\/+$/, "");
+const workerReady = /^https:\/\/[a-z0-9.-]+$/i.test(workerURL);
 
 function bindResourceForm() {
   const openResourceButton = document.querySelector("#resource-open");
@@ -615,8 +612,8 @@ function bindResourceForm() {
     event.preventDefault();
     const code = codeInput.value.trim();
 
-    if (!supabaseReady) {
-      accessStatus.textContent = "Supabase is not configured. Add the project URL and publishable key first.";
+    if (!workerReady) {
+      accessStatus.textContent = "Downloads are not configured yet.";
       return;
     }
 
@@ -626,26 +623,27 @@ function bindResourceForm() {
 
     try {
       const response = await fetch(
-        `${supabaseConfig.url}/functions/v1/hyper-api`,
+        `${workerURL}/verify`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            apikey: supabaseConfig.publishableKey,
           },
           body: JSON.stringify({ code }),
         },
       );
       const result = await response.json();
 
-      if (!response.ok || !result.signedUrl) {
+      if (!response.ok || !result.signedUrl?.startsWith(workerURL + "/download?")) {
         accessStatus.textContent = response.status === 401
           ? "The access code is incorrect."
+          : response.status === 429 ? "Too many attempts. Please wait a minute."
           : "Could not verify right now. Please try again later.";
         return;
       }
 
       accessStatus.textContent = "Verified. Your download is starting…";
+      codeInput.value = "";
       location.assign(result.signedUrl);
     } catch {
       accessStatus.textContent = "Could not connect to the verification service. Please try again.";
